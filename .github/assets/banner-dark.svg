@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A1310"/><stop offset="1" stop-color="#0F1C18"/></linearGradient>
+<radialGradient id="glow1" cx=".12" cy=".2" r=".5"><stop offset="0" stop-color="#3DDC97" stop-opacity="0.2"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx=".85" cy=".9" r=".45"><stop offset="0" stop-color="#F5C451" stop-opacity="0.1"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3DDC97"/><stop offset="1" stop-color="#22B8CF"/></linearGradient>
+<clipPath id="clip"><rect width="1280" height="400" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="1280" height="400" fill="url(#bg)"/>
+<rect width="1280" height="400" fill="url(#glow1)"/>
+<rect width="1280" height="400" fill="url(#glow2)"/>
+<g stroke="#3DDC97" stroke-opacity="0.08" stroke-width="1.5"><line x1="1150.0" y1="-40.0" x2="1386.4" y2="158.3"/><line x1="1150.0" y1="-40.0" x2="1232.1" y2="425.5"/><line x1="1150.0" y1="-40.0" x2="1067.9" y2="425.5"/><line x1="1150.0" y1="-40.0" x2="913.6" y2="158.3"/><line x1="1304.3" y1="16.1" x2="1357.8" y2="320.0"/><line x1="1304.3" y1="16.1" x2="1067.9" y2="425.5"/><line x1="1304.3" y1="16.1" x2="942.2" y2="320.0"/><line x1="1304.3" y1="16.1" x2="995.7" y2="16.1"/><line x1="1386.4" y1="158.3" x2="1232.1" y2="425.5"/><line x1="1386.4" y1="158.3" x2="942.2" y2="320.0"/><line x1="1386.4" y1="158.3" x2="913.6" y2="158.3"/><line x1="1357.8" y1="320.0" x2="1067.9" y2="425.5"/><line x1="1357.8" y1="320.0" x2="913.6" y2="158.3"/><line x1="1357.8" y1="320.0" x2="995.7" y2="16.1"/><line x1="1232.1" y1="425.5" x2="942.2" y2="320.0"/><line x1="1232.1" y1="425.5" x2="995.7" y2="16.1"/><line x1="1067.9" y1="425.5" x2="913.6" y2="158.3"/><line x1="942.2" y1="320.0" x2="995.7" y2="16.1"/><circle cx="1150" cy="200" r="240" fill="none"/></g><circle cx="1150.0" cy="-40.0" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="1304.3" cy="16.1" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="1386.4" cy="158.3" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="1357.8" cy="320.0" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="1232.1" cy="425.5" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="1067.9" cy="425.5" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="942.2" cy="320.0" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="913.6" cy="158.3" r="6" fill="#3DDC97" fill-opacity="0.28"/><circle cx="995.7" cy="16.1" r="6" fill="#3DDC97" fill-opacity="0.28"/>
+</g>
+<rect x=".75" y=".75" width="1278.5" height="398.5" rx="23.5" fill="none" stroke="#3DDC97" stroke-opacity="0.18" stroke-width="1.5"/>
+<defs><linearGradient id="tBdark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14261F"/><stop offset="1" stop-color="#0D1714"/></linearGradient><linearGradient id="cBdark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BF2CF"/><stop offset=".55" stop-color="#3DDC97"/><stop offset="1" stop-color="#22B8CF"/></linearGradient><radialGradient id="gBdark"><stop offset="0" stop-color="#F5C451" stop-opacity=".55"/><stop offset="1" stop-color="#F5C451" stop-opacity="0"/></radialGradient></defs>
+<rect x="92.0" y="96.0" width="208.0" height="208.0" rx="45.5" fill="url(#tBdark)"/>
+<rect x="92.6" y="96.6" width="206.8" height="206.8" rx="44.7" fill="none" stroke="#3DDC97" stroke-opacity=".22" stroke-width="1.2"/>
+<circle cx="196.0" cy="200.0" r="61.8" fill="none" stroke="#3DDC97" stroke-opacity=".22" stroke-width="1.6"/>
+<polygon points="196.0,138.2 217.1,258.0 156.3,152.7 249.5,230.9 135.2,189.3 256.8,189.3 142.5,230.9 235.7,152.7 174.9,258.0" fill="none" stroke="#3DDC97" stroke-opacity=".26" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="196.0" y1="200.0" x2="196.0" y2="138.2" stroke="#F5C451" stroke-opacity=".55" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="196.0" y1="200.0" x2="249.5" y2="230.9" stroke="#F5C451" stroke-opacity=".55" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="196.0" y1="200.0" x2="142.5" y2="230.9" stroke="#F5C451" stroke-opacity=".55" stroke-width="2.0" stroke-linecap="round"/>
+<polygon points="196.0,138.2 249.5,230.9 142.5,230.9" fill="#3DDC97" fill-opacity=".10" stroke="url(#cBdark)" stroke-width="5.7" stroke-linejoin="round"/>
+<circle cx="196.0" cy="138.2" r="10.2" fill="#9BF2CF"/>
+<circle cx="196.0" cy="138.2" r="4.9" fill="#0D1714" fill-opacity=".85"/>
+<circle cx="235.7" cy="152.7" r="5.3" fill="#3DDC97" fill-opacity=".75"/>
+<circle cx="256.8" cy="189.3" r="5.3" fill="#3DDC97" fill-opacity=".75"/>
+<circle cx="249.5" cy="230.9" r="10.2" fill="#9BF2CF"/>
+<circle cx="249.5" cy="230.9" r="4.9" fill="#0D1714" fill-opacity=".85"/>
+<circle cx="217.1" cy="258.0" r="5.3" fill="#3DDC97" fill-opacity=".75"/>
+<circle cx="174.9" cy="258.0" r="5.3" fill="#3DDC97" fill-opacity=".75"/>
+<circle cx="142.5" cy="230.9" r="10.2" fill="#9BF2CF"/>
+<circle cx="142.5" cy="230.9" r="4.9" fill="#0D1714" fill-opacity=".85"/>
+<circle cx="135.2" cy="189.3" r="5.3" fill="#3DDC97" fill-opacity=".75"/>
+<circle cx="156.3" cy="152.7" r="5.3" fill="#3DDC97" fill-opacity=".75"/>
+<circle cx="196.0" cy="200.0" r="28.4" fill="url(#gBdark)"/>
+<circle cx="196.0" cy="200.0" r="11.0" fill="#F5C451"/>
+<text x="340" y="176" font-family="'Segoe UI Variable Display','Segoe UI','Microsoft YaHei UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="92" font-weight="700" letter-spacing="-1.5" fill="#EAF6F1">Nine<tspan fill="url(#wg)">Chord</tspan></text>
+<text x="344" y="236" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="32" font-weight="600" fill="#EAF6F1">一位指挥，多位 AI 成员，同时开工</text>
+<text x="344" y="272" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="19" fill="#9FB8AE">Windows 桌面多模型协作工作台 · Claude Code · Codex · Antigravity</text>
+<rect x="344" y="292" width="102" height="36" rx="18" fill="#16302A" stroke="#24473D"/><circle cx="361" cy="310" r="4" fill="#3DDC97"/><text x="372" y="316" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="17" fill="#BFEBD9">指挥分工</text><rect x="458" y="292" width="102" height="36" rx="18" fill="#16302A" stroke="#24473D"/><circle cx="475" cy="310" r="4" fill="#3DDC97"/><text x="486" y="316" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="17" fill="#BFEBD9">成员并行</text><rect x="572" y="292" width="102" height="36" rx="18" fill="#16302A" stroke="#24473D"/><circle cx="589" cy="310" r="4" fill="#3DDC97"/><text x="600" y="316" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="17" fill="#BFEBD9">互相问答</text><rect x="686" y="292" width="102" height="36" rx="18" fill="#16302A" stroke="#24473D"/><circle cx="703" cy="310" r="4" fill="#3DDC97"/><text x="714" y="316" font-family="'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans SC','Segoe UI',sans-serif" font-size="17" fill="#BFEBD9">独立验收</text>
+</svg>

@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AssemblyName>NineChord</AssemblyName>
+    <RootNamespace>AIWorkspace</RootNamespace>
+    <AssemblyTitle>NineChord · 九弦</AssemblyTitle>
+    <Product>NineChord</Product>
+    <Company>NineChord</Company>
+    <Version>0.1.0</Version>
+    <ApplicationIcon>..\.github\assets\NineChord.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)\..=/_</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Start.cs;StudioPlatform.cs;Clients.cs;SetupWindow.cs" />
+    <Compile Include="..\CollaborationEngine.cs;..\CollaborationWindow.xaml.cs;..\WorkspaceDialogs.cs;
+                      ..\StudioBudgets.cs;..\StudioCoordination.cs;..\StudioDirect.cs;..\StudioDispatch.cs;
+                      ..\StudioEvidence.cs;..\StudioGemini.cs;..\StudioHandoff.cs;..\StudioHost.xaml.cs;
+                      ..\StudioImages.cs;..\StudioLocalAccess.cs;..\StudioMedia.cs;..\StudioMemberSelector.cs;
+                      ..\StudioModels.cs;..\StudioPageState.cs;..\StudioPermissions.cs;..\StudioPicker.cs;
+                      ..\StudioPreferences.cs;..\StudioProjects.cs;..\StudioQuestions.cs;..\StudioQueue.cs;
+                      ..\StudioQueueView.cs;..\StudioRouting.cs;..\StudioSessions.cs;
+                      ..\StudioStorage.cs;..\StudioSupervision.cs;..\StudioTeam.cs;..\StudioTeamView.cs;..\StudioTimeline.cs"
+             Link="%(Filename)%(Extension)" />
+    <Page Include="..\StudioHost.xaml;..\StudioPreferences.xaml;..\CollaborationWindow.xaml" Link="%(Filename)%(Extension)" />
+    <Resource Include="..\.github\assets\NineChord.ico" Link="Assets\NineChord.ico" />
+  </ItemGroup>
+</Project>

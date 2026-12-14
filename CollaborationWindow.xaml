@@ -1,0 +1,253 @@
+<UserControl x:Class="AIWorkspace.StudioPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+ Background="#0B0E1D" Foreground="#EEF1FF" FontFamily="Segoe UI Variable Text, Microsoft YaHei UI" FontSize="14"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+ <UserControl.Resources>
+  <SolidColorBrush x:Key="Dim" Color="#A3ACC9"/>
+  <SolidColorBrush x:Key="Line" Color="#2C3554"/>
+  <SolidColorBrush x:Key="Layer" Color="#F2141A2E"/>
+  <!-- 默认按钮：实心深底 + 悬停提亮层，不再用整体变淡表示悬停 -->
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#E9ECFA"/>
+   <Setter Property="Background" Value="#E6192038"/><Setter Property="BorderBrush" Value="#333D5E"/>
+   <Setter Property="Padding" Value="12,7"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+   <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Grid x:Name="Root">
+     <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="10"/>
+     <Border x:Name="Glow" Background="#17FFFFFF" CornerRadius="10" Opacity="0" IsHitTestVisible="False"/>
+     <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Glow" Property="Opacity" Value="1"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#8A96E8"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Glow" Property="Opacity" Value=".55"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Root" Property="Opacity" Value=".42"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- 顶栏和工具区的透明按钮 -->
+  <Style x:Key="Ghost" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <!-- 输入框上方的选项胶囊 -->
+  <Style x:Key="Pill" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#141A2E"/><Setter Property="BorderBrush" Value="#2A3352"/>
+   <Setter Property="Padding" Value="9,4"/><Setter Property="FontSize" Value="12.5"/><Setter Property="Margin" Value="0,0,6,0"/>
+  </Style>
+  <!-- 中断按钮：空闲时退为中性灰，避免常驻红色干扰 -->
+  <Style x:Key="StopStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Foreground" Value="#FF9EA5"/><Setter Property="Background" Value="#3A2031"/><Setter Property="BorderBrush" Value="#6E3649"/>
+   <Style.Triggers>
+    <Trigger Property="IsEnabled" Value="False">
+     <Setter Property="Foreground" Value="#8C93AE"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="#262E48"/>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style x:Key="ProjectMenuItem" TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value>
+    <ControlTemplate TargetType="Button">
+     <Border x:Name="ItemSurface" Background="Transparent" CornerRadius="10" Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#262F50"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#232B4A"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="ItemSurface" Property="Background" Value="#2D3760"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate>
+   </Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBox">
+   <Setter Property="Foreground" Value="#F1F3FF"/><Setter Property="Background" Value="#171E33"/>
+   <Setter Property="BorderBrush" Value="#3A4466"/><Setter Property="CaretBrush" Value="White"/>
+   <Setter Property="SelectionBrush" Value="#526BAB"/><Setter Property="Padding" Value="9,7"/>
+  </Style>
+  <Style TargetType="ScrollBar">
+    <Setter Property="Width" Value="10"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+      <Grid Background="Transparent" Margin="1,3">
+       <Track x:Name="PART_Track" IsDirectionReversed="True">
+        <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+        <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+        <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb">
+         <Border x:Name="Handle" CornerRadius="4" Margin="2,0" Background="#5E6A90"/>
+         <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Handle" Property="Background" Value="#8D98C2"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+       </Track>
+      </Grid>
+    </ControlTemplate></Setter.Value></Setter>
+   </Style>
+  <Style x:Key="Icon" TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="FontSize" Value="15"/></Style>
+ </UserControl.Resources>
+ <Grid ClipToBounds="True">
+  <!-- 壁纸只作氛围：模糊 + 深色压暗，保证正文对比度 -->
+  <Image x:Name="Backdrop" Stretch="UniformToFill" Margin="-48" IsHitTestVisible="False">
+   <Image.Effect><BlurEffect Radius="28" KernelType="Gaussian" RenderingBias="Performance"/></Image.Effect>
+  </Image>
+  <Rectangle IsHitTestVisible="False"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint=".25,1">
+   <GradientStop Color="#E00A0D1D"/><GradientStop Color="#D20C1024" Offset=".45"/><GradientStop Color="#EE090C1A" Offset="1"/>
+  </LinearGradientBrush></Rectangle.Fill></Rectangle>
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <Border Background="#F20E1224" BorderBrush="#232B47" BorderThickness="0,0,0,1" Padding="16,8,18,8" MinHeight="56">
+    <DockPanel LastChildFill="True">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Button x:Name="LeadChoice" Click="PickLead" ToolTip="多人会话由主模型先分工，并自动选择思考档位" Padding="11,6" Margin="0,0,8,0" FontSize="13"/>
+      <Button x:Name="Protection" Click="VerifyClick" ToolTip="检查运行环境" Padding="10,6" Background="#C40F1A26" BorderBrush="#234139" Margin="0,0,8,0">
+       <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" FontSize="13" Foreground="#9FB3CF" Text="&#xEA18;"/><TextBlock x:Name="Network" Text="正在核对" Margin="7,0,0,0" FontSize="12.5"/></StackPanel>
+      </Button>
+      <Button Click="Customize" x:Name="Preferences" Style="{StaticResource Ghost}" ToolTip="更换壁纸、头像，设置角色和模型" Padding="10,6" Margin="0,0,4,0" AutomationProperties.Name="外观与分工">
+       <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" FontSize="14" Text="&#xE790;"/><TextBlock x:Name="PreferencesLabel" Margin="7,0,0,0" FontSize="13" Text="外观与分工"/></StackPanel>
+      </Button>
+      <Button x:Name="NewChat" Click="NewClick" ToolTip="另开一个会话，保留当前对话   Ctrl + N" Padding="11,6" Margin="4,0,0,0" Visibility="Collapsed" AutomationProperties.Name="新会话">
+       <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" FontSize="13" Foreground="#B2BEFF" Text="&#xE710;"/><TextBlock x:Name="NewChatLabel" Margin="7,0,0,0" FontSize="13" Text="新会话"/></StackPanel>
+      </Button>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+      <Button x:Name="OpenRail" Click="RevealChats" Style="{StaticResource Ghost}" ToolTip="显示会话   Ctrl + B" Padding="8,6" Margin="0,0,8,0" FontFamily="Segoe Fluent Icons" Content="&#xE700;" FontSize="15" AutomationProperties.Name="显示会话"/>
+      <Grid Width="26" Height="26" Margin="2,0,10,0">
+       <Path Stroke="#9E9EF0" StrokeThickness="1.6" Data="M 5,19 L 13,5 21,19 Z"/>
+       <Ellipse Width="9" Height="9" Fill="#C3B5FF" VerticalAlignment="Top"/>
+       <Ellipse Width="9" Height="9" Fill="#AAC8FF" Margin="0,0,0,3" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+       <Ellipse Width="9" Height="9" Fill="#FFA06C" Margin="0,0,0,3" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+      </Grid>
+      <TextBlock Text="协作工作台" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
+      <Border Background="#2E3654" Width="1" Height="18" Margin="16,0,10,0"/>
+     </StackPanel>
+     <Button x:Name="FolderButton" Style="{StaticResource Ghost}" HorizontalAlignment="Left" Click="ChooseFolder" Padding="9,6" MaxWidth="360" HorizontalContentAlignment="Stretch" FontSize="13.5">
+      <DockPanel><TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" FontSize="14" Foreground="#AEB6F0" Text="&#xE8B7;" Margin="0,0,8,0"/><TextBlock DockPanel.Dock="Right" Style="{StaticResource Icon}" FontSize="10" Foreground="#8F99BB" Text="&#xE70D;" Margin="8,1,0,0"/><TextBlock x:Name="Project" Text="选择项目" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/></DockPanel>
+     </Button>
+    </DockPanel>
+   </Border>
+   <ScrollViewer x:Name="Timeline" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+    <StackPanel x:Name="Feed" Margin="28,18,28,12" MaxWidth="1140"/>
+   </ScrollViewer>
+   <ScrollViewer x:Name="Welcome" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Center"><Grid VerticalAlignment="Center" Margin="28,16" MaxWidth="940">
+    <StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <Rectangle Height="1" Width="36" Fill="#4E5680" Margin="0,0,14,0"/>
+      <TextBlock Text="A G E N T    S T U D I O" FontSize="11.5" FontWeight="SemiBold" Foreground="#A9A6E8"/>
+      <Rectangle Height="1" Width="36" Fill="#4E5680" Margin="14,0,0,0"/>
+     </StackPanel>
+     <TextBlock Text="这次，谁来一起做？" FontSize="28" FontWeight="SemiBold" Margin="0,12,0,8" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+     <TextBlock x:Name="WelcomeHint" Text="选择成员后发出同一项任务，每位成员按分工独立回复" Foreground="#B7C0DC" FontSize="14" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+     <UniformGrid Rows="1" Columns="3" x:Name="Members" Margin="0,24,0,14"/>
+     <TextBlock HorizontalAlignment="Center" FontSize="12" Foreground="#8E98BA" TextWrapping="Wrap" TextAlignment="Center" Text="用 @ 点名可以临时调整本轮成员   ·   同一会话内保留各成员最近的上下文"/>
+    </StackPanel>
+   </Grid></ScrollViewer>
+   <StackPanel Grid.Row="2" MaxWidth="1196">
+   <Border x:Name="RoutingPanel" Visibility="Collapsed" CornerRadius="10" Background="#F117243C" BorderBrush="#395982" BorderThickness="1" Padding="12,6" Margin="28,4,28,0">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Left" Text="指挥动态" Foreground="#8CDAD4" FontWeight="SemiBold" Margin="0,0,14,0" FontSize="13"/>
+     <TextBlock x:Name="RoutingStatus" FontSize="13" Foreground="#DDEAFF" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+   </Border>
+   <Border x:Name="TeamPanel" Visibility="Collapsed" Background="#F2131B33" BorderThickness="1" BorderBrush="#34416A" CornerRadius="12" Margin="28,4,28,0">
+    <StackPanel>
+     <Button x:Name="TeamToggle" Click="TeamToggleClick" Style="{StaticResource Ghost}" HorizontalContentAlignment="Stretch" Foreground="#DCE4FA" Padding="12,5" MinHeight="28" ToolTip="查看成员进度、文件分工和待答问题">
+      <DockPanel LastChildFill="True">
+       <TextBlock x:Name="TeamArrow" DockPanel.Dock="Right" Foreground="#93A5D6" FontSize="12.5" Margin="10,0,0,0" Text="展开  ▾"/>
+       <TextBlock DockPanel.Dock="Left" Foreground="#80E0D0" FontWeight="SemiBold" FontSize="13" Text="协作进度" Margin="0,0,12,0" VerticalAlignment="Center"/>
+       <TextBlock x:Name="TeamSummary" DockPanel.Dock="Left" FontSize="12.5" Foreground="#AEB8D8" VerticalAlignment="Center" Margin="0,0,10,0"/>
+       <!-- 每位成员一个状态胶囊：颜色区分执行、等前置、等回答、排队、完成和未完成 -->
+       <StackPanel x:Name="TeamChips" Orientation="Horizontal" VerticalAlignment="Center" ClipToBounds="True"/>
+      </DockPanel>
+     </Button>
+     <ScrollViewer x:Name="TeamDetails" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="105" Margin="12,1,10,7">
+      <TextBlock x:Name="TeamRows" TextWrapping="Wrap" Foreground="#D2DBF2" LineHeight="20" FontSize="12.5"/>
+     </ScrollViewer>
+    </StackPanel>
+   </Border>
+   <Border x:Name="ProjectNudge" Visibility="Collapsed" Background="#F2172038" BorderBrush="#3D4A78" BorderThickness="1" CornerRadius="12" Margin="28,4,28,0" Padding="14,8">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+      <Button x:Name="OnlyPlan" Content="仅本轮只读" Click="PlanOnceClick" Padding="11,5" FontSize="13" Margin="8,0"/>
+      <Button x:Name="ChooseForWork" Content="选择项目" Click="ChooseFolder" Padding="11,5" FontSize="13" Background="#38438A" BorderBrush="#6271C8"/>
+     </StackPanel>
+     <TextBlock Text="查找问题可以跨目录只读，修改文件请先选择项目" TextWrapping="Wrap" FontSize="13" Foreground="#DDE3F8" VerticalAlignment="Center"/>
+    </DockPanel>
+   </Border>
+   <StackPanel x:Name="AskArea" Visibility="Collapsed" Margin="28,4,28,0"/>
+   <!-- 工作期间的待发送消息，紧贴输入框，可直接发送、编辑或撤回 -->
+   <Border x:Name="QueuePanel" Visibility="Collapsed" Background="#F2141B31" BorderBrush="#3A4672" BorderThickness="1" CornerRadius="12" Margin="28,6,28,0" Padding="4,4,4,4">
+    <StackPanel>
+     <DockPanel Margin="10,3,8,4">
+      <TextBlock x:Name="QueueTitle" DockPanel.Dock="Left" FontSize="13" FontWeight="SemiBold" Foreground="#C9C6FF" VerticalAlignment="Center"/>
+      <TextBlock x:Name="QueueHint" FontSize="12" Foreground="#8E98BA" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+     <ScrollViewer MaxHeight="212" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel x:Name="QueueRows"/>
+     </ScrollViewer>
+    </StackPanel>
+   </Border>
+   <Border x:Name="Composer" Margin="28,8,28,14" CornerRadius="14" BorderThickness="1" Padding="12,8,12,8">
+    <Border.Style><Style TargetType="Border">
+     <Setter Property="Background" Value="#F5131A2E"/><Setter Property="BorderBrush" Value="#343E62"/>
+     <Style.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#5F6CC0"/></Trigger></Style.Triggers>
+    </Style></Border.Style>
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <WrapPanel Orientation="Horizontal">
+      <StackPanel x:Name="Chips" Orientation="Horizontal" Margin="0,0,0,4"/>
+      <WrapPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,4">
+       <Button x:Name="DelegateChoice" Click="ToggleDelegation" Style="{StaticResource Pill}" ToolTip="成员按需安排多项只读任务，用同家轻量型号并行核对，结果一次汇总。每项单独计入额度"/>
+       <Button x:Name="PeerChoice" Click="TogglePeer" Style="{StaticResource Pill}" ToolTip="成员可在工作时查进度、互相问答。交接时仍有待答问题，每人最多追加一次只读答复"/>
+       <Button x:Name="ReviewChoice" Click="PickReview" Style="{StaticResource Pill}" ToolTip="按用户原要求核对成果，闲聊和签到跳过验收"/>
+       <Button x:Name="Mode" Click="ToggleMode" Style="{StaticResource Pill}" Content="并行分工  ⇄"/>
+       <StackPanel Orientation="Horizontal">
+        <Button x:Name="Access" Click="ToggleAccess" Style="{StaticResource Pill}" Margin="0" ToolTip="变更本会话的工作方式" Content="只读规划"/>
+        <Button x:Name="AccessChoices" Click="PickAccess" Style="{StaticResource Pill}" Padding="7,4" Margin="3,0,0,0" AutomationProperties.Name="访问权限" ToolTip="访问权限与已记住的授权">
+         <StackPanel Orientation="Horizontal"><TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" FontSize="12.5"/><TextBlock Style="{StaticResource Icon}" FontSize="9" Text="&#xE70D;" Margin="5,1,0,0"/></StackPanel>
+        </Button>
+       </StackPanel>
+      </WrapPanel>
+     </WrapPanel>
+     <DockPanel Grid.Row="1" x:Name="Attachment" Visibility="Collapsed" Margin="2,8,2,2">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+       <TextBlock x:Name="ImageInfo" FontSize="12" Foreground="#B8C6E6" VerticalAlignment="Center" Margin="8,0,10,0"/>
+       <Button Content="全部移除" Click="RemoveImage" Padding="9,4" FontSize="12"/>
+      </StackPanel>
+      <ScrollViewer x:Name="ImageScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" PanningMode="HorizontalOnly">
+       <StackPanel x:Name="ImageStrip" Orientation="Horizontal"/>
+      </ScrollViewer>
+     </DockPanel>
+     <Popup x:Name="RosterPopup" PlacementTarget="{Binding ElementName=Prompt}" Placement="Top" StaysOpen="False" AllowsTransparency="True" Focusable="False" VerticalOffset="-9">
+       <Border Width="400" Background="#FC161C30" CornerRadius="12" Padding="9" BorderThickness="1" BorderBrush="#4A5683">
+        <StackPanel>
+          <DockPanel Margin="8,4,8,9"><TextBlock Text="点名模型" FontWeight="SemiBold" Foreground="#EDF1FF"/><TextBlock Text="↑ ↓ 选择    Enter 确定" FontSize="12" Foreground="#949EC0" HorizontalAlignment="Right"/></DockPanel>
+          <ScrollViewer MaxHeight="244" x:Name="ChoicesView" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="Choices"/>
+          </ScrollViewer>
+        </StackPanel>
+       </Border>
+     </Popup>
+     <Grid Grid.Row="2" Margin="2,6,2,8" MinHeight="40">
+      <TextBlock x:Name="Hint" IsHitTestVisible="False" FontSize="14.5" Foreground="#7F89AD" Text="输入消息先交给指挥，或用 @ 直接找模型聊…" TextTrimming="CharacterEllipsis"/>
+      <TextBox x:Name="Prompt" Background="Transparent" BorderThickness="0" Padding="0" FontSize="14.5" AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="150" MaxLength="30000" VerticalScrollBarVisibility="Auto" TextChanged="PromptChanged" SelectionChanged="CaretMoved" PreviewKeyDown="InputKey"/>
+     </Grid>
+     <Border Grid.Row="3" BorderBrush="#232B45" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+      <DockPanel>
+       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="Mention" Click="MentionClick" Style="{StaticResource Ghost}" Content="@" FontSize="16" FontWeight="SemiBold" ToolTip="点名模型" Width="36" Height="34" Padding="0" HorizontalContentAlignment="Center" Margin="0,0,2,0"/>
+        <Button x:Name="Attach" Click="PickImage" Style="{StaticResource Ghost}" ToolTip="添加多张图片 · 支持拖放、连续粘贴和多选" Width="36" Height="34" Padding="0" HorizontalContentAlignment="Center" Margin="0,0,8,0" AutomationProperties.Name="添加图片"><TextBlock Style="{StaticResource Icon}" Text="&#xEB9F;"/></Button>
+        <Button x:Name="Stop" IsEnabled="False" Click="StopClick" Style="{StaticResource StopStyle}" Content="■  中断" FontSize="13" Height="34" Padding="12,0" Margin="0,0,8,0"/>
+        <Button x:Name="Send" Click="SendClick" ToolTip="Enter 发送 · Shift + Enter 换行" BorderBrush="#33FFFFFF" Foreground="#FFFFFF" FontWeight="SemiBold" Height="34" Padding="18,0">
+         <Button.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#E9683E"/><GradientStop Color="#EE9022" Offset="1"/></LinearGradientBrush></Button.Background>
+         <StackPanel Orientation="Horizontal"><TextBlock x:Name="SendIcon" Style="{StaticResource Icon}" FontSize="14" Text="&#xE724;"/><TextBlock x:Name="SendLabel" Text="发送" Margin="7,0,0,0"/></StackPanel>
+        </Button>
+       </StackPanel>
+       <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" x:Name="Quotas" VerticalAlignment="Center" Margin="0,0,6,0"/>
+       <!-- 状态提示先于用量统计停靠，空间不足时优先让出用量统计 -->
+       <TextBlock x:Name="Notice" DockPanel.Dock="Right" Margin="10,0,12,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Dim}" FontSize="12" Text="Enter 发送 · Shift + Enter 换行"/>
+       <TextBlock x:Name="Totals" MaxWidth="212" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="#9EA8C8" FontSize="12" Margin="2,0,0,0" SizeChanged="TotalsResized"/>
+      </DockPanel>
+     </Border>
+    </Grid>
+   </Border>
+   </StackPanel>
+  </Grid>
+ </Grid>
+</UserControl>
