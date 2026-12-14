@@ -3,11 +3,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
   <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png">
-  <img alt="NineChord：一位指挥，多位 AI 成员，同时开工" src=".github/assets/banner-dark.png" width="100%">
+  <img alt="NineChord：Windows 上的多模型协作工作台" src=".github/assets/banner-dark.png" width="100%">
 </picture>
 
-<p><b>NineChord（九弦）· 指挥一落，九弦齐鸣</b><br>
-在一个 Windows 桌面窗口里，让 Codex、Claude、Antigravity 分工合作</p>
+<h1>NineChord</h1>
+
+<p>在一个 Windows 窗口中管理 Codex、Claude 和 Antigravity 的协作任务</p>
 
 <p>
   <a href="../../releases/latest"><img alt="下载" src="https://img.shields.io/badge/下载-v0.1.0-3DDC97?style=flat-square&labelColor=0D1714"></a>
@@ -17,38 +18,35 @@
 
 <p>
   <a href="#快速上手">快速上手</a> ·
-  <a href="#核心体验">核心体验</a> ·
-  <a href="#一次协作是怎样进行的">协作流程</a> ·
-  <a href="docs/user-guide.md">用户指南</a> ·
-  <a href="docs/release-notes.md">发行说明</a>
+  <a href="#主要功能">主要功能</a> ·
+  <a href="#协作流程">协作流程</a> ·
+  <a href="docs/user-guide.md">用户指南</a>
 </p>
 
 </div>
 
 ---
 
-NineChord 是一个本地运行的多模型协作工作台。你只需要说清楚想要什么：消息先交给**指挥**，指挥拆分任务、指定负责的成员和思考档位；**没有依赖的成员同时开工**，有依赖的成员只等自己的前置任务。成员在工作中可以登记负责的文件、互相提问，最后由指挥做交接检查，还可以打开**独立验收**。
-
-它调用的是你本机已经安装并登录的命令行客户端。NineChord 不提供中转服务，提示和附件由你选择的 CLI 发往它自己配置的模型服务。
+消息先交给一个指挥模型拆分任务、分配成员，成员按依赖关系并行执行，完成后由指挥检查交接结果。任务由你本机已安装并登录的命令行客户端执行，NineChord 不提供中转服务，提示和附件由你选择的 CLI 发往它自己配置的模型服务。
 
 <p align="center">
   <img alt="NineChord 协作工作台界面示意：指挥分工、成员并行、互相问答与待发送队列" src=".github/assets/preview-studio.png" width="100%">
   <br><sub>界面示意图，内容均为虚构演示数据</sub>
 </p>
 
-## 核心体验
+## 主要功能
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**🎯 指挥分工**<br>
+**指挥分工**<br>
 未点名时，消息先交给指挥（固定 High 档位）。简单问题直接回答，复杂任务拆成多份分工，每份写明负责模块和验收标准。
 
 </td>
 <td width="50%" valign="top">
 
-**⚡ 依赖并行**<br>
+**按依赖并行**<br>
 没有依赖的成员同一时刻启动；有依赖的成员只等自己的前置任务。多人要改同一个文件时，可以切换成「顺序接力」。
 
 </td>
@@ -56,13 +54,13 @@ NineChord 是一个本地运行的多模型协作工作台。你只需要说清�
 <tr>
 <td valign="top">
 
-**📁 文件登记，互相问答**<br>
+**文件登记与成员问答**<br>
 每个文件只登记一位负责人，其他成员只提建议，不另开副本。成员之间可以提问和答复，进度面板实时显示谁在执行、谁在等前置、谁在等回答。
 
 </td>
 <td valign="top">
 
-**✅ 交接检查与验收**<br>
+**交接检查与验收**<br>
 关键交接由指挥只读核对，发现偏差就退回原负责人返工，每人每轮最多一次。打开「验收」后，验收模型按你的原始要求逐项核对。
 
 </td>
@@ -70,27 +68,27 @@ NineChord 是一个本地运行的多模型协作工作台。你只需要说清�
 <tr>
 <td valign="top">
 
-**📥 排队，不打断**<br>
+**待发送队列**<br>
 团队工作时输入框照常可用：<kbd>Enter</kbd> 把消息加入待发送队列，本轮结束后按顺序发出；<kbd>Ctrl</kbd> + <kbd>Enter</kbd> 直接交给指挥，只调整相关成员。
 
 </td>
 <td valign="top">
 
-**🔒 权限分档，本机加密**<br>
+**权限与本机加密**<br>
 默认只读，可按会话切换「请求批准」「直接执行」「完全访问权限」。会话记录用 Windows DPAPI 按当前用户加密保存在本机。
 
 </td>
 </tr>
 </table>
 
-还有这些：用 `@` 点名某个模型直接聊、多会话同时运行、一条消息最多附 20 张图片、可以只停一位成员，也可以更换壁纸和成员头像。
+其他功能：用 `@` 点名某个模型直接聊、多会话同时运行、一条消息最多附 20 张图片、可以只停一位成员，也可以更换壁纸和成员头像。
 
-## 一次协作是怎样进行的
+## 协作流程
 
 ```mermaid
 flowchart LR
     U([你的消息]) --> L{{指挥<br>拆分任务}}
-    subgraph P [同时开工]
+    subgraph P [并行执行]
         A[成员 1<br>页面样式]
         B[成员 2<br>校验逻辑]
     end
@@ -106,7 +104,7 @@ flowchart LR
 
 **环境要求**：Windows 10 / 11（x64）。发行包已内置 .NET 9 桌面运行时，不需要另外安装 .NET 或 Python。
 
-1. **准备至少一个 CLI**：在本机安装并登录下面任意一个，装得越多，能分工的成员越多。
+1. **准备至少一个 CLI**：在本机安装并登录下面任意一个即可。每位成员是一个具体型号，同一个 CLI 的不同型号可以同时作为不同成员参与。
 
    | 成员 | 可执行文件 | 可选型号 |
    | :-- | :-- | :-- |
@@ -121,7 +119,9 @@ flowchart LR
 然后在输入框里写下任务，按 <kbd>Enter</kbd> 发送。需要成员改文件时，先在顶栏「选择项目」。
 
 > [!TIP]
-> 只配置一个 CLI 也能用，可以单人对话或点名协作。配置两个及以上，才能完整体验指挥分工和多成员并行。
+> 只配置一个 CLI 也能使用指挥分工和多成员并行：指挥会自动选用这个 CLI 里能担任指挥的型号；不点名时，本轮只有一位成员，用 `@` 点名两个及以上不同型号（例如 `@Claude-Opus 5.5` 和 `@Claude-Sonnet 5.5`），就会由指挥分工，没有依赖的成员并行执行。每轮最多点名 6 个型号，能用哪些型号取决于该 CLI 登录的账号。
+>
+> 配置多个 CLI 后，不点名时每个已勾选的 CLI 各出一位成员，就能让 Codex、Claude、Antigravity 跨工具协作。
 
 ## 常用快捷键
 
