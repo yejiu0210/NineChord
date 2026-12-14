@@ -137,7 +137,7 @@ public partial class StudioPage : UserControl
     private void ShowMode()
     {
         Mode.Content=compact?(relay?"接力 ⇄":"并行 ⇄"):(relay?"顺序接力  ⇄":"并行分工  ⇄");
-        Mode.ToolTip=relay?"按交接顺序依次执行，点击切回并行":"无前置的成员同时开工，其余成员只等自己的前置交付。点击切换为接力";
+        Mode.ToolTip=relay?"按交接顺序依次执行，点击切回并行":"没有依赖的任务并行执行，有依赖的任务等前置任务完成后再开始。点击切换为顺序接力";
         ShowAccess();
     }
     private void RecipientHint()
